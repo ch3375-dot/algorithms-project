@@ -1,0 +1,6 @@
+ok  has_won == brute force on 20000 random boards
+ok  column fills after 6 stones
+ok  minimax == alpha-beta on 125 (position, depth) pairs
+ok  all agents win-in-1 and block-in-1
+ok  MCTS(300) beats Random 10/10
+ALL TESTS PASSED

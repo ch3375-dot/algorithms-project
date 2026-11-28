@@ -1,0 +1,9 @@
+agent,peak_kib_mean,nodes_mean,stack_or_tree
+Minimax d=5,1.9,14332,recursion depth only
+Minimax d=6,2.3,94323.4,recursion depth only
+AlphaBeta d=5,1.8,800.8,recursion depth only
+AlphaBeta d=6,2.1,2123.6,recursion depth only
+AlphaBeta d=8,2.8,22090.4,recursion depth only
+MCTS n=1000,231.4,564.6,tree nodes stored
+MCTS n=5000,958.8,2328.8,tree nodes stored
+MCTS n=20000,3488.3,8446.8,tree nodes stored

@@ -1,0 +1,67 @@
+[depth] Minimax d=1 done
+[depth] Minimax d=2 done
+[depth] Minimax d=3 done
+[depth] Minimax d=4 done
+[depth] Minimax d=5 done
+[depth] Minimax d=6 done
+[depth] Minimax d=7 done
+[depth] AlphaBeta-natural d=1 done
+[depth] AlphaBeta-natural d=2 done
+[depth] AlphaBeta-natural d=3 done
+[depth] AlphaBeta-natural d=4 done
+[depth] AlphaBeta-natural d=5 done
+[depth] AlphaBeta-natural d=6 done
+[depth] AlphaBeta-natural d=7 done
+[depth] AlphaBeta-natural d=8 done
+[depth] AlphaBeta-natural d=9 done
+[depth] AlphaBeta-center d=1 done
+[depth] AlphaBeta-center d=2 done
+[depth] AlphaBeta-center d=3 done
+[depth] AlphaBeta-center d=4 done
+[depth] AlphaBeta-center d=5 done
+[depth] AlphaBeta-center d=6 done
+[depth] AlphaBeta-center d=7 done
+[depth] AlphaBeta-center d=8 done
+[depth] AlphaBeta-center d=9 done
+value mismatches vs minimax: 0
+wrote /home/claude/my-algorithm-code/results/exp_a_depth.csv
+== depth finished in 391.2s
+[memory] {'agent': 'Minimax d=5', 'peak_kib_mean': 1.9, 'nodes_mean': 14332, 'stack_or_tree': 'recursion depth only'}
+[memory] {'agent': 'Minimax d=6', 'peak_kib_mean': 2.3, 'nodes_mean': 94323.4, 'stack_or_tree': 'recursion depth only'}
+[memory] {'agent': 'AlphaBeta d=5', 'peak_kib_mean': 1.8, 'nodes_mean': 800.8, 'stack_or_tree': 'recursion depth only'}
+[memory] {'agent': 'AlphaBeta d=6', 'peak_kib_mean': 2.1, 'nodes_mean': 2123.6, 'stack_or_tree': 'recursion depth only'}
+[memory] {'agent': 'AlphaBeta d=8', 'peak_kib_mean': 2.8, 'nodes_mean': 22090.4, 'stack_or_tree': 'recursion depth only'}
+[memory] {'agent': 'MCTS n=1000', 'peak_kib_mean': 231.4, 'nodes_mean': 564.6, 'stack_or_tree': 'tree nodes stored'}
+[memory] {'agent': 'MCTS n=5000', 'peak_kib_mean': 958.8, 'nodes_mean': 2328.8, 'stack_or_tree': 'tree nodes stored'}
+[memory] {'agent': 'MCTS n=20000', 'peak_kib_mean': 3488.3, 'nodes_mean': 8446.8, 'stack_or_tree': 'tree nodes stored'}
+wrote /home/claude/my-algorithm-code/results/exp_b_memory.csv
+== memory finished in 65.2s
+[mcts] n=100 done
+[mcts] n=300 done
+[mcts] n=1000 done
+[mcts] n=3000 done
+[mcts] n=10000 done
+[mcts] n=30000 done
+wrote /home/claude/my-algorithm-code/results/exp_c_mcts.csv
+== mcts finished in 94.5s
+[quality] d=1 done
+[quality] d=2 done
+[quality] d=3 done
+[quality] d=4 done
+[quality] d=5 done
+[quality] d=6 done
+[quality] d=7 done
+wrote /home/claude/my-algorithm-code/results/exp_d_quality.csv
+== quality finished in 16.9s
+[tournament] 480 games
+[tournament] 50/480
+[tournament] 100/480
+[tournament] 150/480
+[tournament] 200/480
+[tournament] 250/480
+[tournament] 300/480
+[tournament] 350/480
+[tournament] 400/480
+[tournament] 450/480
+wrote /home/claude/my-algorithm-code/results/exp_e_tournament.csv
+== tournament finished in 235.4s
