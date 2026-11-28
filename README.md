@@ -32,9 +32,20 @@ python src/run_experiments.py all          # 위를 순서대로 모두
 python src/plot_results.py                 # results/*.csv -> figures/*.png, results/summary.json
 ```
 
-- 모든 무작위 요소는 시드로 고정되어 있습니다(`SEED = 2026`). **노드 수·수 품질은 완전히 재현**되고, 실행 시간(ms)은 컴퓨터마다 달라집니다(비율·기울기는 비슷해야 합니다).
+- 모든 무작위 요소는 시드로 고정되어 있습니다(`SEED = 2026`). 같은 코드·입력·난수 시드에서는 노드 수와 선택 결과가 재현됩니다. 실행 시간과 측정 메모리, 시간 비율·회귀 기울기는 환경과 실행 부하에 따라 달라질 수 있습니다.
 - 실험 입력 데이터는 따로 파일이 없습니다. 국면 30개(초반 6수/중반 12수/후반 18수 진행 상태 각 10개)는 `make_positions()`가 시드로 생성합니다.
-- 실험 시간 측정은 다른 프로그램을 끄고 순서대로(병렬 X) 돌리는 것을 권장합니다.
+- 실험 A~D는 순차 실행하며, 리그전 E는 코드에서 `Pool(2)`로 두 대국을 병렬 처리합니다. 시간 비교 시 실행 환경과 병렬 설정을 함께 기록해야 합니다.
+
+## 보고서 다시 만들기
+
+`report/report.md`가 원본입니다. pandoc, WeasyPrint, Noto Serif CJK KR 글꼴을 설치한 환경에서 저장소 루트 기준으로 실행합니다.
+
+```bash
+pip install -r requirements-report.txt
+python src/build_report.py
+```
+
+수식은 matplotlib으로 SVG를 생성하고, HTML을 WeasyPrint로 PDF로 변환합니다. `report/report.html`과 `report/report.pdf`는 같은 원고에서 생성됩니다. 필요한 시스템 글꼴·렌더링 라이브러리가 설치되어 있어야 합니다.
 
 ## 폴더 구조
 
@@ -51,7 +62,7 @@ report/                  보고서 (PDF 및 원고)
 
 ## 출처·라이브러리 구분
 
-- 직접 작성: `src/` 전체 (알고리즘 구현, 실험, 그래프 코드).
-- 참고한 아이디어: 커넥트4 비트보드 표현은 Pascal Pons의 공개 설명(http://blog.gamesolver.org/)의 아이디어(열당 7비트, mask/position 두 정수)를 참고해 직접 다시 구현했습니다. 코드를 복사하지 않았습니다.
+- 작성 주체: `src/`의 구현과 실험, 그래프 코드는 AI(Claude) 초안을 받아 사용했고, 주제·게임·비교 기준 선정과 최종 원고 검토는 본인이 했습니다. 구분은 `report/report.md`의 AI 사용 내역에 적었습니다.
+- 참고한 아이디어: 커넥트4 비트보드 표현은 Pascal Pons의 공개 설명(http://blog.gamesolver.org/)의 아이디어(열당 7비트, mask/position 두 정수)를 참고했습니다. 구현 과정의 AI 보조 범위는 보고서에 기록했습니다. 코드를 복사하지 않았습니다.
 - 라이브러리: 알고리즘은 표준 라이브러리(`math`, `random`, `time`, `tracemalloc`, `multiprocessing`)만 사용. `matplotlib`은 그래프 그리기에만 사용.
 - AI 사용 내역은 보고서 마지막 장에 기록했습니다.
