@@ -237,7 +237,7 @@ for i in range(n):
     for j in range(n):
         if i != j:
             ax.text(j, i, f"{mat[i][j]:.0f}", ha="center", va="center", fontsize=9)
-ax.set_title("종합 승점 비율 % (행 = 기준, 무승부 = 0.5승)")
+ax.set_title("맞대결 승점 비율 (%) (행 = 기준, 무승부 = 0.5승)")
 fig.colorbar(im, ax=ax, shrink=0.8)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig7_tournament.png"))
