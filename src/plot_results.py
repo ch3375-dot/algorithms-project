@@ -242,8 +242,10 @@ fig.colorbar(im, ax=ax, shrink=0.8)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig7_tournament.png"))
 plt.close(fig)
+pair_game_counts = {count for _, count in pair.values()}
 summary["tournament"] = {
-    "games_per_pair": 2 * 16,
+    # A single count describes the schedule only when every pairing played equally often.
+    "games_per_pair": next(iter(pair_game_counts)) if len(pair_game_counts) == 1 else None,
     "score_pct": {a: score[a] / games[a] * 100 for a in names},
     "ms_per_move": {a: st.mean(mv_ms[a]) for a in names},
     "matrix": {a: {b: mat[i][j] for j, b in enumerate(names) if i != j} for i, a in enumerate(names)},
