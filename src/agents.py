@@ -167,11 +167,15 @@ class MCTSAgent:
                 # the player who just moved won; he is "root side" if flag True
                 return 1.0 if mover_is_root_side else 0.0
 
-    def choose(self, pos: Position) -> int:
+    def choose(self, pos: Position, *, deadline=None) -> int:
+        """Choose using the simulation count, or start rollouts until the deadline."""
         t0 = time.perf_counter()
         root = _Node(pos, None, None, None)
         nodes = 1
-        for _ in range(self.simulations):
+        iterations = (range(self.simulations) if deadline is None
+                      else iter(lambda: time.perf_counter() < deadline, False))
+        completed = 0
+        for completed, _ in enumerate(iterations, 1):
             node = root
             # 1. selection
             while not node.untried and node.children:
@@ -201,9 +205,13 @@ class MCTSAgent:
                 node.wins += result
                 result = 1.0 - result
                 node = node.parent
+        if deadline is not None and not root.children:
+            self.stats = {"nodes": nodes, "time": time.perf_counter() - t0,
+                          "simulations": 0, "best_winrate": None}
+            return next(iter(pos.legal_moves(CENTER_ORDER)))
         best = max(root.children, key=lambda ch: ch.visits)
         self.stats = {"nodes": nodes, "time": time.perf_counter() - t0,
-                      "simulations": self.simulations,
+                      "simulations": completed,
                       "best_winrate": best.wins / best.visits}
         return best.col
 
