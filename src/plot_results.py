@@ -224,7 +224,7 @@ n = len(names)
 mat = [[float("nan")] * n for _ in range(n)]
 for i, a in enumerate(names):
     for j, b in enumerate(names):
-        if i != j:
+        if i != j and (a, b) in pair:
             s, g = pair[(a, b)]
             mat[i][j] = s / g * 100
 fig, ax = plt.subplots(figsize=(6.6, 5.4))
@@ -236,19 +236,24 @@ ax.set_yticklabels(names)
 for i in range(n):
     for j in range(n):
         if i != j:
-            ax.text(j, i, f"{mat[i][j]:.0f}", ha="center", va="center", fontsize=9)
+            label = "—" if math.isnan(mat[i][j]) else f"{mat[i][j]:.0f}"
+            ax.text(j, i, label, ha="center", va="center", fontsize=9)
 ax.set_title("맞대결 승점 비율 (%) (행 = 기준, 무승부 = 0.5승)")
 fig.colorbar(im, ax=ax, shrink=0.8)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig7_tournament.png"))
 plt.close(fig)
 pair_game_counts = {count for _, count in pair.values()}
+complete_schedule = len(pair) == n * (n - 1)
 summary["tournament"] = {
     # A single count describes the schedule only when every pairing played equally often.
-    "games_per_pair": next(iter(pair_game_counts)) if len(pair_game_counts) == 1 else None,
+    "games_per_pair": next(iter(pair_game_counts)) if complete_schedule and len(pair_game_counts) == 1 else None,
     "score_pct": {a: score[a] / games[a] * 100 for a in names},
     "ms_per_move": {a: st.mean(mv_ms[a]) for a in names},
-    "matrix": {a: {b: mat[i][j] for j, b in enumerate(names) if i != j} for i, a in enumerate(names)},
+    "matrix": {
+        a: {b: mat[i][j] if (a, b) in pair else None for j, b in enumerate(names) if i != j}
+        for i, a in enumerate(names)
+    },
     "draws": sum(1 for r in E if r["winner"] == "draw"), "total_games": len(E)}
 
 with open(os.path.join(RES, "summary.json"), "w") as f:
